@@ -1,0 +1,138 @@
+{
+  "expo": {
+    "name": "Starter",
+    "description": "Starter Mobile App",
+    "owner": "eclk16",
+    "scheme": "starter",
+    "slug": "starter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "runtimeVersion": "0.0.1",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "updates": {
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/552e30fb-0973-49a3-a72b-82fb5a09c6b5"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "bundleIdentifier": "com.starter",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true,
+          "NSExceptionDomains": {
+            "localhost": {
+              "NSExceptionAllowsInsecureHTTPLoads": true
+            }
+          }
+        },
+        "UIBackgroundModes": ["remote-notification"],
+        "NSUserTrackingUsageDescription": "We request permission to track your activity across apps and websites to provide personalized content and enhance your shopping experience."
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    },
+    "android": {
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#393821"
+      },
+      "package": "com.starter"
+    },
+    "web": {
+      "favicon": "./assets/icon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#393821",
+          "image": "./assets/Splash.png",
+          "enableFullScreen": true,
+          "enableFullScreenImage_legacy": true
+        }
+      ],
+      "@react-native-firebase/app",
+      [
+        "expo-updates",
+        {
+          "username": "eclk16"
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to discover fashion trends and find similar products.",
+          "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos to your device.",
+          "isAccessMediaLocationEnabled": true
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to discover and identify fashion trends in real-time"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to discover fashion trends and find similar products."
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": ["./assets/fonts/Inter.ttf", "./assets/fonts/SF-Pro.ttf"]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.7.22"
+          },
+          "ios": {
+            "useFrameworks": "static",
+            "minimumOSVersion": "16.0"
+          }
+        }
+      ],
+      "expo-localization",
+      "expo-router",
+      [
+        "app-icon-badge",
+        {
+          "enabled": false,
+          "badges": [
+            {
+              "text": "development",
+              "type": "banner",
+              "color": "white"
+            },
+            {
+              "text": "1.0.0",
+              "type": "ribbon",
+              "color": "white"
+            }
+          ]
+        }
+      ],
+      ["react-native-edge-to-edge"]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "552e30fb-0973-49a3-a72b-82fb5a09c6b5"
+      }
+    }
+  }
+}

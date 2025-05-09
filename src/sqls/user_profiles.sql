@@ -1,0 +1,22 @@
+create table public.user_profiles (
+  id uuid not null,
+  created_at timestamp with time zone not null default now(),
+  notification_token text null,
+  revenuecat_id text null,
+  firebase_id text null,
+  "isProMember" boolean null default false,
+  balance double precision null default '0'::double precision,
+  name text null,
+  surname text null,
+  email text null,
+  phone text null,
+  profile_image text null,
+  cover_image text null,
+  gender text null,
+  date_of_birth text null,
+  country text null,
+  device text null,
+  purchaseds jsonb null default '[]'::jsonb,
+  constraint user_profiles_pkey primary key (id),
+  constraint user_profiles_id_key unique (id)
+) TABLESPACE pg_default;

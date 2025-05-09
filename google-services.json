@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1060876046546",
+    "project_id": "profeel-cee54",
+    "storage_bucket": "profeel-cee54.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1060876046546:android:28ad5afd7b0708a61b5d0b",
+        "android_client_info": {
+          "package_name": "com.nanbis.profeel"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9mYi27iRW0SnsfOsuboiwpOKVIGLEPMY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

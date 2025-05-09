@@ -1,0 +1,44 @@
+import { initDevice } from './use-device';
+import { initNotification } from './use-notification';
+import { initRevenueCat } from './use-revenuecat';
+import { initTracking } from './use-tracking';
+import { initUpdates } from './use-updates';
+import { initUser } from './use-user';
+
+export const initAll = async () => {
+  try {
+    await initUpdates();
+  } catch (error) {
+    console.log('Update error', error);
+  }
+
+  try {
+    await initDevice();
+  } catch (error) {
+    console.log('Device error', error);
+  }
+
+  try {
+    await initUser();
+  } catch (error) {
+    console.log('User error', error);
+  }
+
+  try {
+    await initTracking();
+  } catch (error) {
+    console.log('Tracking error', error);
+  }
+
+  try {
+    await initNotification();
+  } catch (error) {
+    console.log('Notification error', error);
+  }
+
+  try {
+    await initRevenueCat();
+  } catch (error) {
+    console.log('RevenueCat error', error);
+  }
+};
