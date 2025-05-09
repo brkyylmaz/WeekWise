@@ -1,11 +1,18 @@
 import { initDevice } from './use-device';
 import { initNotification } from './use-notification';
+import { initIdfa } from './use-permissions';
 import { initRevenueCat } from './use-revenuecat';
 import { initTracking } from './use-tracking';
 import { initUpdates } from './use-updates';
 import { initUser } from './use-user';
 
 export const initAll = async () => {
+  try {
+    await initIdfa();
+  } catch (error) {
+    console.log('Idfa error', error);
+  }
+
   try {
     await initUpdates();
   } catch (error) {

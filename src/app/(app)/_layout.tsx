@@ -40,7 +40,7 @@ export default function TabLayout() {
       await initAll();
       setTimeout(async () => {
         await hideSplash();
-      }, 5000);
+      }, 500);
     };
 
     initApp();
