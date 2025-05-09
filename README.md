@@ -1,50 +1,157 @@
-<h1 align="center">
-  <img alt="logo" src="./assets/icon.png" width="124px" style="border-radius:10px"/><br/>
-Mobile App </h1>
+# Custom Hooks Documentation
 
-> This Project is based on [Obytes starter](https://starter.obytes.com)
+This directory contains custom React hooks that provide reusable functionality across the application. These hooks follow React's best practices and are designed to be modular and maintainable.
 
-## Requirements
+## Available Hooks
 
-- [React Native dev environment ](https://reactnative.dev/docs/environment-setup)
-- [Node.js LTS release](https://nodejs.org/en/)
-- [Git](https://git-scm.com/)
-- [Watchman](https://facebook.github.io/watchman/docs/install#buildinstall), required only for macOS or Linux users
-- [Pnpm](https://pnpm.io/installation)
-- [Cursor](https://www.cursor.com/) or [VS Code Editor](https://code.visualstudio.com/download) ⚠️ Make sure to install all recommended extension from `.vscode/extensions.json`
+### Authentication & User Management
 
-## 👋 Quick start
+#### `use-supabase.ts`
 
-Clone the repo to your machine and install deps :
+A comprehensive hook for Supabase integration that provides:
 
-```sh
-git clone https://github.com/user/repo-name
+- Database operations (CRUD)
+- Image upload functionality
+- Authentication management
+- Secure storage integration
 
-cd ./repo-name
+```typescript
+import { useSupabase } from '@/lib/hooks';
 
-pnpm install
+// Example usage
+const { insertDb, updateDb, deleteDb, getDb } = useSupabase();
 ```
 
-To run the app on ios
+#### `use-user.ts`
 
-```sh
-pnpm ios
+Manages user state and authentication:
+
+- User session management
+- Authentication state
+- User profile data
+
+### Device & System
+
+#### `use-device.ts`
+
+Provides device-specific information and capabilities:
+
+- Device type detection
+- Platform-specific features
+- Device capabilities
+
+#### `use-permissions.ts`
+
+Handles device permissions:
+
+- Camera permissions
+- Location permissions
+- Notification permissions
+
+### Features & Functionality
+
+#### `use-camera-library.ts`
+
+Camera and image library integration:
+
+- Camera access
+- Image picking
+- Image processing
+
+#### `use-notification.ts`
+
+Push notification management:
+
+- Notification handling
+- Push token management
+- Notification permissions
+
+#### `use-revenuecat.ts`
+
+RevenueCat integration for in-app purchases:
+
+- Subscription management
+- Purchase verification
+- Product information
+
+#### `use-tracking.ts`
+
+Analytics and tracking functionality:
+
+- Event tracking
+- User behavior analytics
+- Performance monitoring
+
+### UI & Theme
+
+#### `use-selected-theme.tsx`
+
+Theme management:
+
+- Theme switching
+- Theme persistence
+- Dark/Light mode support
+
+### Utility Hooks
+
+#### `use-is-first-time.tsx`
+
+First-time user experience management:
+
+- App first launch detection
+- Onboarding state
+- Feature introduction tracking
+
+#### `use-log.ts`
+
+Logging utility:
+
+- Debug logging
+- Error tracking
+- Performance monitoring
+
+#### `use-updates.ts`
+
+App update management:
+
+- Update checking
+- Version comparison
+- Update prompting
+
+## Usage Guidelines
+
+1. **Import Pattern**
+
+```typescript
+import { useHookName } from '@/lib/hooks';
 ```
 
-To run the app on Android
+2. **TypeScript Support**
+   All hooks are fully typed and provide proper TypeScript definitions.
 
-```sh
-pnpm android
-```
+3. **Error Handling**
+   Hooks implement proper error handling and provide meaningful error messages.
 
-## ✍️ Documentation
+4. **Performance**
+   Hooks are optimized for performance and implement proper cleanup in useEffect hooks.
 
-- [Rules and Conventions](https://starter.obytes.com/getting-started/rules-and-conventions/)
-- [Project structure](https://starter.obytes.com/getting-started/project-structure)
-- [Environment vars and config](https://starter.obytes.com/getting-started/environment-vars-config)
-- [UI and Theming](https://starter.obytes.com/ui-and-theme/ui-theming)
-- [Components](https://starter.obytes.com/ui-and-theme/components)
-- [Forms](https://starter.obytes.com/ui-and-theme/Forms)
-- [Data fetching](https://starter.obytes.com/guides/data-fetching)
-- [Contribute to starter](https://starter.obytes.com/how-to-contribute/)
-# nanbis-starter
+## Best Practices
+
+1. Always destructure only the needed functions/values from hooks
+2. Implement proper error handling when using hooks
+3. Follow the TypeScript types provided by each hook
+4. Clean up subscriptions and listeners in useEffect cleanup functions
+
+## Contributing
+
+When adding new hooks:
+
+1. Follow the existing naming convention
+2. Provide proper TypeScript types
+3. Include error handling
+4. Add documentation
+5. Write tests if applicable
+
+## Dependencies
+
+These hooks may depend on various packages. Make sure to check the individual hook files for specific dependencies.
