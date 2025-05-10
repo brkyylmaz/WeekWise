@@ -172,7 +172,10 @@
       "reactNativeDirectoryCheck": {
         "listUnknownPackages": false,
         "exclude": [
-          "react-native-restart"
+          "react-native-restart",
+          "@sparkfabrik/react-native-idfa-aaid",
+          "i18next",
+          "react-native-crypto"
         ]
       }
     },
