@@ -1,39 +1,8 @@
 /* eslint-disable max-lines-per-function */
-import { Camera } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
-import { Alert, Linking } from 'react-native';
 
-const requestCameraPermission = async () => {
-  try {
-    const { status } = await Camera.requestCameraPermissionsAsync();
-
-    if (status !== 'granted') {
-      Alert.alert(
-        'Camera permission not granted',
-        'Please grant camera permission to use this feature',
-        [
-          {
-            text: 'Cancel',
-            onPress: () => {
-              console.log('Cancel Pressed');
-            },
-          },
-          {
-            text: 'Open Settings',
-            onPress: () => {
-              console.log('Open Settings Pressed');
-              Linking.openSettings();
-            },
-          },
-        ]
-      );
-    }
-    return status === 'granted';
-  } catch (error) {
-    console.log('error', error);
-  }
-};
+import { requestCameraPermission } from './use-permissions';
 
 export const takePhoto = async () => {
   await requestCameraPermission();

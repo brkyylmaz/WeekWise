@@ -4,6 +4,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { setState } from '../state';
+import { requestNotificationPermission } from './use-permissions';
 import { updateUser } from './use-user';
 
 Notifications.setNotificationHandler({
@@ -23,7 +24,7 @@ Notifications.setNotificationHandler({
 });
 
 export async function registerForPushNotificationsAsync() {
-  const per = await requestUserPermission();
+  const per = await requestNotificationPermission();
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
@@ -56,19 +57,6 @@ export const isPermissionGranted = async () => {
   const { status } = await Notifications.getPermissionsAsync();
   return status === 'granted';
 };
-
-export async function requestUserPermission() {
-  const authStatus = await messaging().requestPermission();
-  const enabled =
-    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-    authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-  // if (authStatus == 0) {
-  //   showErrorMessage(
-  //     'Your notifications are turned off, if you want to receive notifications for your story, please turn on your notifications.'
-  //   );
-  // }
-  return authStatus !== 0 ? true : false;
-}
 
 export function setupNotificationHandlers() {
   // Bildirim tıklanma olayını dinle
