@@ -44,7 +44,6 @@ export const pickImage = async (count?: number) => {
 };
 
 export const getLastImageOnGallery = async (count?: number) => {
-  await requestCameraPermission();
   await requestLibraryPermission();
   try {
     const { assets } = await MediaLibrary.getAssetsAsync({
