@@ -11,9 +11,21 @@
   - [Bildirim Yönetimi](#bildirim-yönetimi-use-notificationts)
   - [Tema Yönetimi](#tema-yönetimi-use-selected-themetsx)
   - [Uygulama Değerlendirme](#uygulama-değerlendirme-use-reviewts)
+  - [Pano İşlemleri](#pano-işlemleri-use-clipboardts)
+  - [Titreşim Kontrolü](#titreşim-kontrolü-use-hapticsts)
+  - [Cihaz Yönetimi](#cihaz-yönetimi-use-devicets)
 - [Temel Özellikler](#temel-özellikler)
 
 ## Kurulum
+
+```bash
+firebase kur ve dosyaları var olanla güncelle
+supabase kur ve keyleri gir
+revenueCat keyleri gir
+adjust ve scate keyleri gir
+nanbis.config.js dosyasını düzenle
+env.js dosyasını düzenle
+```
 
 ```bash
 pnpm install
@@ -118,6 +130,43 @@ import { showReview } from '@/lib/hooks/use-review';
 showReview();
 ```
 
+### Pano İşlemleri (use-clipboard.ts)
+
+```typescript
+import { copyToClipboard, fetchCopiedText } from '@/lib/hooks/use-clipboard';
+
+// Metni panoya kopyalama
+await copyToClipboard('Kopyalanacak metin');
+
+// Panodaki metni alma
+const copiedText = await fetchCopiedText();
+```
+
+### Titreşim Kontrolü (use-haptics.ts)
+
+```typescript
+import { haptic } from '@/lib/hooks/use-haptics';
+import * as Haptics from 'expo-haptics';
+
+// Hafif titreşim
+await haptic();
+
+// Orta şiddette titreşim
+await haptic(Haptics.ImpactFeedbackStyle.Medium);
+
+// Güçlü titreşim
+await haptic(Haptics.ImpactFeedbackStyle.Heavy);
+```
+
+### Cihaz Yönetimi (use-device.ts)
+
+```typescript
+import { initDevice } from '@/lib/hooks/use-device';
+
+// Cihaz ID'sini başlatma
+await initDevice();
+```
+
 ## Temel Özellikler
 
 - 🔐 Supabase ile güvenli veritabanı yönetimi
@@ -128,3 +177,6 @@ showReview();
 - 📸 Kamera ve medya erişimi
 - 🔄 Otomatik güncelleme sistemi
 - ⭐ Uygulama mağazası değerlendirme sistemi
+- 📋 Pano işlemleri
+- 📳 Titreşim kontrolü
+- 📱 Cihaz yönetimi
