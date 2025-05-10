@@ -65,6 +65,9 @@ dependencies:
   expo-camera:
     specifier: ~16.1.6
     version: 16.1.6(expo@53.0.9)(react-native-web@0.20.0)(react-native@0.79.2)(react@19.0.0)
+  expo-clipboard:
+    specifier: ~7.1.4
+    version: 7.1.4(expo@53.0.9)(react-native@0.79.2)(react@19.0.0)
   expo-constants:
     specifier: ~17.1.6
     version: 17.1.6(expo@53.0.9)(react-native@0.79.2)
@@ -7396,6 +7399,18 @@ packages:
       react: 19.0.0
       react-native: 0.79.2(@babel/core@7.27.1)(@types/react@19.0.14)(react@19.0.0)
       react-native-web: 0.20.0(react-dom@19.0.0)(react@19.0.0)
+    dev: false
+
+  /expo-clipboard@7.1.4(expo@53.0.9)(react-native@0.79.2)(react@19.0.0):
+    resolution: {integrity: sha512-NHhfKnrzb4o0PacUKD93ByadU0JmPBoFTFYbbFJZ9OAX6SImpSqG5gfrMUR3vVj4Qx9f1LpMcdAv5lBzv868ow==}
+    peerDependencies:
+      expo: '*'
+      react: '*'
+      react-native: '*'
+    dependencies:
+      expo: 53.0.9(@babel/core@7.27.1)(@expo/metro-runtime@5.0.4)(react-native@0.79.2)(react@19.0.0)
+      react: 19.0.0
+      react-native: 0.79.2(@babel/core@7.27.1)(@types/react@19.0.14)(react@19.0.0)
     dev: false
 
   /expo-constants@17.1.6(expo@53.0.9)(react-native@0.79.2):
