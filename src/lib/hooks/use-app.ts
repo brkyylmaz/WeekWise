@@ -2,6 +2,7 @@ import * as Application from 'expo-application';
 import { Platform } from 'react-native';
 
 import { getUser } from '../state';
+import { eventTrack } from './use-tracking';
 import { updateUser } from './use-user';
 
 export const initExpoApplication = async () => {
@@ -16,6 +17,10 @@ export const initExpoApplication = async () => {
   }
 
   if (user?.installTime === null || user?.installReferer === installTime) {
+    await eventTrack('first_open', {
+      installReferer: installReferer,
+      installTime: installTime,
+    });
     await updateUser({
       installReferer: installReferer,
       installTime: installTime,

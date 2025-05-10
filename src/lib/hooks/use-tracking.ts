@@ -1,5 +1,6 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import { Env } from '@env';
+import analytics from '@react-native-firebase/analytics';
 import { Adjust, AdjustConfig } from 'react-native-adjust';
 import { ScateSDK } from 'scatesdk-react';
 export const initTracking = async () => {
@@ -21,4 +22,14 @@ export const initTracking = async () => {
   }
 
   return true;
+};
+
+export const screenTrack = async (screenName: string) => {
+  await analytics().logScreenView({
+    screen_name: screenName,
+  });
+};
+
+export const eventTrack = async (event: string, data: any) => {
+  await analytics().logEvent(event, data);
 };
