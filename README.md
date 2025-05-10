@@ -1,157 +1,113 @@
-# Custom Hooks Documentation
+# Expo React Native Uygulaması
 
-This directory contains custom React hooks that provide reusable functionality across the application. These hooks follow React's best practices and are designed to be modular and maintainable.
+## İçindekiler
 
-## Available Hooks
+- [Kurulum](#kurulum)
+- [Proje Yapısı](#proje-yapısı)
+- [Hooks ve Kullanımları](#hooks-ve-kullanımları)
+- [Temel Özellikler](#temel-özellikler)
 
-### Authentication & User Management
+## Kurulum
 
-#### `use-supabase.ts`
-
-A comprehensive hook for Supabase integration that provides:
-
-- Database operations (CRUD)
-- Image upload functionality
-- Authentication management
-- Secure storage integration
-
-```typescript
-import { useSupabase } from '@/lib/hooks';
-
-// Example usage
-const { insertDb, updateDb, deleteDb, getDb } = useSupabase();
+```bash
+npm install
+npx expo start
 ```
 
-#### `use-user.ts`
+## Proje Yapısı
 
-Manages user state and authentication:
-
-- User session management
-- Authentication state
-- User profile data
-
-### Device & System
-
-#### `use-device.ts`
-
-Provides device-specific information and capabilities:
-
-- Device type detection
-- Platform-specific features
-- Device capabilities
-
-#### `use-permissions.ts`
-
-Handles device permissions:
-
-- Camera permissions
-- Location permissions
-- Notification permissions
-
-### Features & Functionality
-
-#### `use-camera-library.ts`
-
-Camera and image library integration:
-
-- Camera access
-- Image picking
-- Image processing
-
-#### `use-notification.ts`
-
-Push notification management:
-
-- Notification handling
-- Push token management
-- Notification permissions
-
-#### `use-revenuecat.ts`
-
-RevenueCat integration for in-app purchases:
-
-- Subscription management
-- Purchase verification
-- Product information
-
-#### `use-tracking.ts`
-
-Analytics and tracking functionality:
-
-- Event tracking
-- User behavior analytics
-- Performance monitoring
-
-### UI & Theme
-
-#### `use-selected-theme.tsx`
-
-Theme management:
-
-- Theme switching
-- Theme persistence
-- Dark/Light mode support
-
-### Utility Hooks
-
-#### `use-is-first-time.tsx`
-
-First-time user experience management:
-
-- App first launch detection
-- Onboarding state
-- Feature introduction tracking
-
-#### `use-log.ts`
-
-Logging utility:
-
-- Debug logging
-- Error tracking
-- Performance monitoring
-
-#### `use-updates.ts`
-
-App update management:
-
-- Update checking
-- Version comparison
-- Update prompting
-
-## Usage Guidelines
-
-1. **Import Pattern**
-
-```typescript
-import { useHookName } from '@/lib/hooks';
+```
+src
+  ├── api   ## API istekleri
+  ├── app   ## Expo Router sayfaları
+  ├── components  ## UI bileşenleri
+  ├── lib  ## Yardımcı fonksiyonlar ve hooks
+  ├── translations  ## Çeviriler
+  ├── types  ## TypeScript tipleri
 ```
 
-2. **TypeScript Support**
-   All hooks are fully typed and provide proper TypeScript definitions.
+## Hooks ve Kullanımları
 
-3. **Error Handling**
-   Hooks implement proper error handling and provide meaningful error messages.
+### Veritabanı İşlemleri (use-supabase.ts)
 
-4. **Performance**
-   Hooks are optimized for performance and implement proper cleanup in useEffect hooks.
+```typescript
+import { insertDb, updateDb, deleteDb, getDb } from '@/lib/hooks/use-supabase';
 
-## Best Practices
+// Veri ekleme
+await insertDb('tablo_adi', { alan: 'değer' });
 
-1. Always destructure only the needed functions/values from hooks
-2. Implement proper error handling when using hooks
-3. Follow the TypeScript types provided by each hook
-4. Clean up subscriptions and listeners in useEffect cleanup functions
+// Veri güncelleme
+await updateDb('tablo_adi', { alan: 'yeni_değer' }, { id: 1 });
 
-## Contributing
+// Veri silme
+await deleteDb('tablo_adi', { id: 1 });
 
-When adding new hooks:
+// Veri sorgulama
+await getDb('tablo_adi', { id: 1 }, '*');
+```
 
-1. Follow the existing naming convention
-2. Provide proper TypeScript types
-3. Include error handling
-4. Add documentation
-5. Write tests if applicable
+### Ödeme İşlemleri (use-revenuecat.ts)
 
-## Dependencies
+```typescript
+import { initRevenueCat, getOfferings } from '@/lib/hooks/use-revenuecat';
 
-These hooks may depend on various packages. Make sure to check the individual hook files for specific dependencies.
+// RevenueCat başlatma
+await initRevenueCat();
+
+// Satın alma paketlerini alma
+const offerings = await getOfferings();
+```
+
+### İzin Yönetimi (use-permissions.ts)
+
+```typescript
+import {
+  requestCameraPermission,
+  requestNotificationPermission,
+} from '@/lib/hooks/use-permissions';
+
+// Kamera izni
+const hasCamera = await requestCameraPermission();
+
+// Bildirim izni
+const hasNotification = await requestNotificationPermission();
+```
+
+### Bildirim Yönetimi (use-notification.ts)
+
+```typescript
+import {
+  initNotification,
+  schedulePushNotification,
+} from '@/lib/hooks/use-notification';
+
+// Bildirim sistemini başlatma
+await initNotification();
+
+// Bildirim gönderme
+await schedulePushNotification({
+  notification: {
+    title: 'Başlık',
+    body: 'Mesaj',
+  },
+});
+```
+
+### Tema Yönetimi (use-selected-theme.tsx)
+
+```typescript
+import { useSelectedTheme } from '@/lib/hooks/use-selected-theme';
+
+const { setSelectedTheme } = useSelectedTheme();
+setSelectedTheme('dark');
+```
+
+## Temel Özellikler
+
+- 🔐 Supabase ile güvenli veritabanı yönetimi
+- 💳 RevenueCat ile ödeme sistemi
+- 📱 Expo ile cross-platform geliştirme
+- 🔔 Push bildirim sistemi
+- 🌓 Tema desteği
+- 📸 Kamera ve medya erişimi
+- 🔄 Otomatik güncelleme sistemi

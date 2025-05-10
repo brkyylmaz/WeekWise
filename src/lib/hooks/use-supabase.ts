@@ -55,9 +55,15 @@ export const insertDb = async (
 export const updateDb = async (
   table: string,
   dataToUpdate: object,
+  where: object,
   isSingle = false
 ) => {
   const query = supabase.from(table).update(dataToUpdate).select();
+  if (where) {
+    Object.entries(where).forEach(([key, value]) => {
+      query.eq(key, value);
+    });
+  }
   const { data, error } = await (isSingle ? query.single() : query);
   if (error) {
     throw error;
