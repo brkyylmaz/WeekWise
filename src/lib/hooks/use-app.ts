@@ -1,12 +1,13 @@
 import * as Application from 'expo-application';
+import { Platform } from 'react-native';
 
 import { getUser } from '../state';
 import { updateUser } from './use-user';
 
 export const initExpoApplication = async () => {
-  return;
   const installTime = await Application.getInstallationTimeAsync();
-  const installReferer = await Application.getInstallReferrerAsync();
+  const installReferer =
+    Platform.OS !== 'ios' ? await Application.getInstallReferrerAsync() : 'ios';
 
   const user = getUser();
 
@@ -15,9 +16,10 @@ export const initExpoApplication = async () => {
   }
 
   if (user?.installTime === null || user?.installReferer === installTime) {
-    updateUser({
-      installReferer,
-      installTime,
+    await updateUser({
+      installReferer: installReferer,
+      installTime: installTime,
     });
   }
+  return;
 };

@@ -16,7 +16,7 @@ create table public.user_profiles (
   date_of_birth text null,
   country text null,
   device text null,
-  purchaseds jsonb null default '[]'::jsonb,
-  constraint user_profiles_pkey primary key (id),
-  constraint user_profiles_id_key unique (id)
+  "installTime" text null,
+  "installReferer" text null,
+  constraint user_profiles_pkey primary key (id)
 ) TABLESPACE pg_default;
