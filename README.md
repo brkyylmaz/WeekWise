@@ -5,12 +5,13 @@
 - [Kurulum](#kurulum)
 - [Proje Yapısı](#proje-yapısı)
 - [Hooks ve Kullanımları](#hooks-ve-kullanımları)
+  - [Veritabanı İşlemleri](#veritabanı-işlemleri-use-supabasets)
+  - [Ödeme İşlemleri](#ödeme-işlemleri-use-revenuecatts)
+  - [İzin Yönetimi](#izin-yönetimi-use-permissionsts)
+  - [Bildirim Yönetimi](#bildirim-yönetimi-use-notificationts)
+  - [Tema Yönetimi](#tema-yönetimi-use-selected-themetsx)
+  - [Uygulama Değerlendirme](#uygulama-değerlendirme-use-reviewts)
 - [Temel Özellikler](#temel-özellikler)
-- [Veritabanı İşlemleri](#veritabanı-işlemleri)
-- [Ödeme İşlemleri](#ödeme-işlemleri)
-- [Bildirimler](#bildirimler)
-- [Tema Yönetimi](#tema-yönetimi)
-- [Uygulama Değerlendirme](#uygulama-değerlendirme-use-reviewts)
 
 ## Kurulum
 
