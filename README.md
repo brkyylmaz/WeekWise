@@ -6,6 +6,11 @@
 - [Proje Yapısı](#proje-yapısı)
 - [Hooks ve Kullanımları](#hooks-ve-kullanımları)
 - [Temel Özellikler](#temel-özellikler)
+- [Veritabanı İşlemleri](#veritabanı-işlemleri)
+- [Ödeme İşlemleri](#ödeme-işlemleri)
+- [Bildirimler](#bildirimler)
+- [Tema Yönetimi](#tema-yönetimi)
+- [Uygulama Değerlendirme](#uygulama-değerlendirme-use-reviewts)
 
 ## Kurulum
 
