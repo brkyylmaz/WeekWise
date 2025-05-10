@@ -58,6 +58,7 @@
     "app-icon-badge": "^0.1.2",
     "axios": "^1.7.5",
     "expo": "~53.0.9",
+    "expo-application": "~6.1.4",
     "expo-blur": "~14.1.4",
     "expo-build-properties": "~0.14.6",
     "expo-camera": "~16.1.6",

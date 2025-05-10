@@ -1,3 +1,4 @@
+import { initExpoApplication } from './use-app';
 import { initDevice } from './use-device';
 import { initNotification } from './use-notification';
 import { initIdfa } from './use-permissions';
@@ -47,5 +48,11 @@ export const initAll = async () => {
     await initRevenueCat();
   } catch (error) {
     console.log('RevenueCat error', error);
+  }
+
+  try {
+    await initExpoApplication();
+  } catch (error) {
+    console.log('Expo application error', error);
   }
 };
