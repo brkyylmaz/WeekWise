@@ -2,7 +2,10 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as MediaLibrary from 'expo-media-library';
 
-import { requestCameraPermission } from './use-permissions';
+import {
+  requestCameraPermission,
+  requestLibraryPermission,
+} from './use-permissions';
 
 export const takePhoto = async () => {
   await requestCameraPermission();
@@ -42,19 +45,16 @@ export const pickImage = async (count?: number) => {
 
 export const getLastImageOnGallery = async (count?: number) => {
   await requestCameraPermission();
+  await requestLibraryPermission();
   try {
-    const { status } = await MediaLibrary.requestPermissionsAsync();
+    const { assets } = await MediaLibrary.getAssetsAsync({
+      first: count || 1,
+      mediaType: 'photo',
+      sortBy: [MediaLibrary.SortBy.default],
+    });
 
-    if (status === 'granted') {
-      const { assets } = await MediaLibrary.getAssetsAsync({
-        first: count || 1,
-        mediaType: 'photo',
-        sortBy: [MediaLibrary.SortBy.default],
-      });
-
-      if (assets.length > 0) {
-        return assets;
-      }
+    if (assets.length > 0) {
+      return assets;
     }
   } catch (error) {
     console.log('error getting last image:', error);

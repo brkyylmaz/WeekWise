@@ -3,9 +3,9 @@ import ReactNativeIdfaAaid, {
   type AdvertisingInfoResponse,
 } from '@sparkfabrik/react-native-idfa-aaid';
 import { Camera } from 'expo-camera';
+import * as MediaLibrary from 'expo-media-library';
 import { Alert, Linking } from 'react-native';
 
-import { setState } from '../state';
 import { setState } from '../state';
 
 export const initIdfa = async () => {
@@ -75,3 +75,27 @@ export async function requestNotificationPermission() {
 
   return authStatus !== 0 ? true : false;
 }
+
+export const requestLibraryPermission = async () => {
+  const { status } = await MediaLibrary.requestPermissionsAsync();
+  if (status !== 'granted') {
+    Alert.alert(
+      'Library permission not granted',
+      'Please grant library permission to use this feature',
+      [
+        {
+          text: 'Cancel',
+          style: 'destructive',
+          onPress: () => {},
+        },
+        {
+          text: 'Open Settings',
+          onPress: () => {
+            Linking.openSettings();
+          },
+        },
+      ]
+    );
+  }
+  return status === 'granted';
+};
