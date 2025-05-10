@@ -103,6 +103,15 @@ const { setSelectedTheme } = useSelectedTheme();
 setSelectedTheme('dark');
 ```
 
+### Uygulama Değerlendirme (use-review.ts)
+
+```typescript
+import { showReview } from '@/lib/hooks/use-review';
+
+// Uygulama mağazasında değerlendirme isteği gösterme
+showReview();
+```
+
 ## Temel Özellikler
 
 - 🔐 Supabase ile güvenli veritabanı yönetimi
@@ -112,3 +121,4 @@ setSelectedTheme('dark');
 - 🌓 Tema desteği
 - 📸 Kamera ve medya erişimi
 - 🔄 Otomatik güncelleme sistemi
+- ⭐ Uygulama mağazası değerlendirme sistemi
