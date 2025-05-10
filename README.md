@@ -10,8 +10,9 @@
 ## Kurulum
 
 ```bash
-npm install
-npx expo start
+pnpm install
+npx expo prebuild
+pnpm ios
 ```
 
 ## Proje Yapısı
