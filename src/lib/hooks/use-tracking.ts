@@ -25,11 +25,13 @@ export const initTracking = async () => {
 };
 
 export const screenTrack = async (screenName: string) => {
+  await ScateSDK.Event(screenName + '_view');
   await analytics().logScreenView({
     screen_name: screenName,
   });
 };
 
 export const eventTrack = async (event: string, data: any) => {
+  await ScateSDK.Event(event);
   await analytics().logEvent(event, data);
 };
