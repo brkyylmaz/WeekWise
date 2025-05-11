@@ -1,10 +1,11 @@
+/* eslint-disable tailwindcss/enforces-shorthand */
 import { useRouter } from 'expo-router';
 import React from 'react';
 
-import { Cover } from '@/components/cover';
 import {
   Button,
   FocusAwareStatusBar,
+  Image,
   SafeAreaView,
   Text,
   View,
@@ -15,10 +16,13 @@ export default function Onboarding() {
   const [_, setIsFirstTime] = useIsFirstTime();
   const router = useRouter();
   return (
-    <View className="flex h-full items-center  justify-center">
+    <View className="h-full flex-1 items-center  justify-center">
       <FocusAwareStatusBar />
       <View className="w-full flex-1">
-        <Cover />
+        <Image
+          source={require('../../assets/icon.png')}
+          className="h-full w-full"
+        />
       </View>
       <View className="justify-end ">
         <Text className="my-3 text-center text-5xl font-bold">
