@@ -96,6 +96,7 @@
     "react-native-crypto": "^2.2.0",
     "react-native-device-info": "^14.0.4",
     "react-native-edge-to-edge": "^1.1.2",
+    "react-native-fast-image": "^8.6.3",
     "react-native-flash-message": "^0.4.2",
     "react-native-gesture-handler": "~2.24.0",
     "react-native-http": "^0.0.3",
