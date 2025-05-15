@@ -4,6 +4,7 @@
 import messaging from '@react-native-firebase/messaging';
 import { Redirect, SplashScreen, Tabs } from 'expo-router';
 import React, { useCallback, useEffect } from 'react';
+import Purchases from 'react-native-purchases';
 
 import {
   Feed as FeedIcon,
@@ -12,6 +13,7 @@ import {
 } from '@/components/ui/icons';
 import {
   consolelog,
+  initRevenueCat,
   schedulePushNotification,
   useIsFirstTime,
   useSelectedTheme,
@@ -26,6 +28,10 @@ export default function TabLayout() {
   }, []);
 
   useEffect(() => {
+    Purchases.addCustomerInfoUpdateListener((customerInfo) => {
+      initRevenueCat();
+    });
+
     const unsubscribe = messaging().onMessage(async (remoteMessage) => {
       await initUser();
       schedulePushNotification(remoteMessage);
