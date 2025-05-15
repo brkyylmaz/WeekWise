@@ -1,6 +1,9 @@
+/* eslint-disable max-lines-per-function */
 /* eslint-disable react/react-in-jsx-scope */
 import { Env } from '@env';
+import { conf } from 'nanbis.config';
 import { useColorScheme } from 'nativewind';
+import { Linking } from 'react-native';
 
 import { Item } from '@/components/settings/item';
 import { ItemsContainer } from '@/components/settings/items-container';
@@ -13,8 +16,10 @@ import {
   Text,
   View,
 } from '@/components/ui';
-import { Github, Rate, Share, Support, Website } from '@/components/ui/icons';
+import { Rate, Share, Support, Website } from '@/components/ui/icons';
 import { translate } from '@/lib';
+import { showReview } from '@/lib/hooks/use-review';
+import { useShare } from '@/lib/hooks/use-share';
 
 export default function Settings() {
   const { colorScheme } = useColorScheme();
@@ -32,6 +37,7 @@ export default function Settings() {
           <ItemsContainer title="settings.generale">
             <LanguageItem />
             <ThemeItem />
+            <Item text="settings.notifications" value={conf.links.privacy} />
           </ItemsContainer>
 
           <ItemsContainer title="settings.about">
@@ -43,12 +49,16 @@ export default function Settings() {
             <Item
               text="settings.share"
               icon={<Share color={iconColor} />}
-              onPress={() => {}}
+              onPress={async () => {
+                await useShare();
+              }}
             />
             <Item
               text="settings.rate"
               icon={<Rate color={iconColor} />}
-              onPress={() => {}}
+              onPress={() => {
+                showReview();
+              }}
             />
             <Item
               text="settings.support"
@@ -57,24 +67,28 @@ export default function Settings() {
             />
           </ItemsContainer>
 
-          <ItemsContainer title="settings.links">
-            <Item text="settings.privacy" onPress={() => {}} />
-            <Item text="settings.terms" onPress={() => {}} />
+          <ItemsContainer title={'settings.links'}>
             <Item
-              text="settings.github"
-              icon={<Github color={iconColor} />}
-              onPress={() => {}}
+              text="settings.privacy"
+              onPress={() => {
+                Linking.openURL(conf.links.privacy);
+              }}
             />
+            <Item
+              text="settings.terms"
+              onPress={() => {
+                Linking.openURL(conf.links.terms);
+              }}
+            />
+
             <Item
               text="settings.website"
               icon={<Website color={iconColor} />}
-              onPress={() => {}}
+              onPress={() => {
+                Linking.openURL(conf.links.website);
+              }}
             />
           </ItemsContainer>
-
-          <View className="my-8">
-            <ItemsContainer></ItemsContainer>
-          </View>
         </View>
       </ScrollView>
     </>
