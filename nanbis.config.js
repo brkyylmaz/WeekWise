@@ -10,6 +10,14 @@ export const conf = {
     '120_Coin': 120,
     '240_coin': 240,
   },
+  links: {
+    privacy: 'https://www.google.com',
+    terms: 'https://www.google.com',
+    support: 'https://www.google.com',
+    rate: 'https://www.google.com',
+    share: 'https://www.google.com',
+    website: 'https://www.google.com',
+  },
   theme: {
     default: {
       colors: {
