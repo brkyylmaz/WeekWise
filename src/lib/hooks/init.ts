@@ -9,6 +9,18 @@ import { initUser } from './use-user';
 
 export const initAll = async () => {
   try {
+    await initRevenueCat();
+  } catch (error) {
+    console.log('RevenueCat error', error);
+  }
+
+  try {
+    await initTracking();
+  } catch (error) {
+    console.log('Tracking error', error);
+  }
+
+  try {
     await initIdfa();
   } catch (error) {
     console.log('Idfa error', error);
@@ -33,21 +45,9 @@ export const initAll = async () => {
   }
 
   try {
-    await initTracking();
-  } catch (error) {
-    console.log('Tracking error', error);
-  }
-
-  try {
     await initNotification();
   } catch (error) {
     console.log('Notification error', error);
-  }
-
-  try {
-    await initRevenueCat();
-  } catch (error) {
-    console.log('RevenueCat error', error);
   }
 
   try {
