@@ -9,24 +9,6 @@ import { initUser } from './use-user';
 
 export const initAll = async () => {
   try {
-    await initRevenueCat();
-  } catch (error) {
-    console.log('RevenueCat error', error);
-  }
-
-  try {
-    await initTracking();
-  } catch (error) {
-    console.log('Tracking error', error);
-  }
-
-  try {
-    await initIdfa();
-  } catch (error) {
-    console.log('Idfa error', error);
-  }
-
-  try {
     await initUpdates();
   } catch (error) {
     console.log('Update error', error);
@@ -42,6 +24,24 @@ export const initAll = async () => {
     await initUser();
   } catch (error) {
     console.log('User error', error);
+  }
+
+  try {
+    await initRevenueCat();
+  } catch (error) {
+    console.log('RevenueCat error', error);
+  }
+
+  try {
+    await initTracking();
+  } catch (error) {
+    console.log('Tracking error', error);
+  }
+
+  try {
+    await initIdfa();
+  } catch (error) {
+    console.log('Idfa error', error);
   }
 
   try {

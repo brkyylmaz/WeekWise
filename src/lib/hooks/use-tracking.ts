@@ -35,7 +35,7 @@ const getAdid = async () => {
     } else {
       setTimeout(() => {
         getAdid();
-      }, 3000);
+      }, 500);
     }
   });
 };
