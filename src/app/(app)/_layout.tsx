@@ -21,7 +21,7 @@ import {
 import { initAll } from '@/lib/hooks/init';
 import { initUser } from '@/lib/hooks/use-user';
 export default function TabLayout() {
-  const [isFirstTime] = useIsFirstTime();
+  const [isFirstTime, setIsFirstTime] = useIsFirstTime();
   const { setSelectedTheme } = useSelectedTheme();
   const hideSplash = useCallback(async () => {
     await SplashScreen.hideAsync();
@@ -40,6 +40,7 @@ export default function TabLayout() {
   }, []);
 
   useEffect(() => {
+    // setIsFirstTime(true);
     const initApp = async () => {
       consolelog('initApp', new Date().toISOString());
       setSelectedTheme('dark');
