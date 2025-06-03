@@ -10,10 +10,10 @@ import { updateUser } from './use-user';
 
 const API_KEY =
   Platform.OS === 'ios'
-    ? Env.REPLICATE_IOS_KEY // Test API key
-    : Env.REPLICATE_IOS_KEY; // Production API key
+    ? Env.REVENUECAT_API_IOS_KEY // Test API key
+    : Env.REVENUECAT_API_IOS_KEY; // Production API key
 
-if (Env.REPLICATE_IOS_KEY !== 'aaa') {
+if (Env.REVENUECAT_API_IOS_KEY !== 'aaa') {
   Purchases.configure({
     apiKey: API_KEY,
   });

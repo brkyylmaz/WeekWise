@@ -11,8 +11,8 @@ import event_bus from './use-scate-event';
 // };
 
 // const revcatConfig = {
-//   ios: Env.REPLICATE_IOS_KEY,
-//   android: Env.REPLICATE_ANDROID_KEY,
+//   ios: Env.REVENUECAT_API_IOS_KEY,
+//   android: Env.REVENUECAT_API_ANDROID_KEY,
 //   defaultEntitlement: 'pro',
 // };
 

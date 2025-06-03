@@ -88,8 +88,8 @@ const client = z.object({
   SUPABASE_ANON_KEY: z.string(),
   ADJUST_KEY: z.string(),
   SCATE_KEY: z.string(),
-  REPLICATE_IOS_KEY: z.string(),
-  REPLICATE_ANDROID_KEY: z.string(),
+  REVENUECAT_API_IOS_KEY: z.string(),
+  REVENUECAT_API_ANDROID_KEY: z.string(),
   // ADD YOUR CLIENT ENV VARS HERE
   API_URL: z.string(),
   VAR_NUMBER: z.number(),
@@ -121,8 +121,8 @@ const _clientEnv = {
 
   ADJUST_KEY: process.env.ADJUST_KEY,
   SCATE_KEY: process.env.SCATE_KEY,
-  REPLICATE_IOS_KEY: process.env.REPLICATE_IOS_KEY,
-  REPLICATE_ANDROID_KEY: process.env.REPLICATE_ANDROID_KEY,
+  REVENUECAT_API_IOS_KEY: process.env.REVENUECAT_API_IOS_KEY,
+  REVENUECAT_API_ANDROID_KEY: process.env.REVENUECAT_API_ANDROID_KEY,
 
   // ADD YOUR ENV VARS HERE TOO
   API_URL: process.env.API_URL,
