@@ -1,11 +1,12 @@
 /* eslint-disable react-hooks/rules-of-hooks */
 import messaging from '@react-native-firebase/messaging';
 import * as Notifications from 'expo-notifications';
+import { router } from 'expo-router';
 import { Platform } from 'react-native';
 
-import { setState } from '../state';
+import { consolelog } from './use-log';
 import { requestNotificationPermission } from './use-permissions';
-import { updateUser } from './use-user';
+import { initUser, updateUser } from './use-user';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -25,6 +26,7 @@ Notifications.setNotificationHandler({
 
 export async function registerForPushNotificationsAsync() {
   const per = await requestNotificationPermission();
+  consolelog('per', per);
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('default', {
       name: 'default',
@@ -37,19 +39,28 @@ export async function registerForPushNotificationsAsync() {
 }
 
 export async function getDeviceToken() {
-  const tokenDevice = await messaging().getToken();
+  try {
+    await messaging().registerDeviceForRemoteMessages();
+    const tokenDevice = await messaging().getToken();
 
-  return tokenDevice;
+    return tokenDevice;
+  } catch (error) {
+    // showErrorMessage(error?.message);
+    consolelog('error', error);
+  }
 }
 
 export async function schedulePushNotification(remoteMessage: object) {
+  consolelog('remoteMessage', remoteMessage);
   const notifi = await Notifications.scheduleNotificationAsync({
     content: {
       title: remoteMessage.notification.title,
       body: remoteMessage.notification.body,
+      data: remoteMessage.data,
     },
     trigger: { seconds: 2 },
   });
+  await initUser();
   return notifi;
 }
 
@@ -59,15 +70,48 @@ export const isPermissionGranted = async () => {
 };
 
 export function setupNotificationHandlers() {
+  consolelog('setupNotificationHandlers');
   // Bildirim tıklanma olayını dinle
-  Notifications.addNotificationResponseReceivedListener((response) => {
-    //bildirim tıklandığında
-  });
+  const responseListener =
+    Notifications.addNotificationResponseReceivedListener(async (response) => {
+      //bildirim tıklandığında
 
-  // Uygulama açıkken bildirim geldiğinde
-  Notifications.addNotificationReceivedListener((notification) => {
-    // consolelog('Bildirim alındı:', notification);
-  });
+      let data: any = null;
+
+      try {
+        if (response.notification.request.trigger !== null) {
+          data = response.notification.request.trigger?.payload ?? null;
+        } else {
+          data = response.notification.request.content?.data ?? null;
+        }
+      } catch (error) {
+        consolelog('error', error);
+      }
+
+      if (data?.page === 'proccess') {
+        await initUser();
+        router.push('/profile');
+        router.push({
+          pathname: '/result',
+          params: {
+            id: data?.id,
+          },
+        });
+      } else if (data?.page === 'profile') {
+        await initUser();
+        router.push('/style');
+        router.push({
+          pathname: '/settings',
+          params: {
+            id: data?.id,
+          },
+        });
+      }
+    });
+
+  return () => {
+    responseListener.remove();
+  };
 }
 
 export const initNotification = async () => {
@@ -75,9 +119,8 @@ export const initNotification = async () => {
     const token = await getDeviceToken();
 
     await updateUser({ notification_token: token });
-    setState({ notificationToken: token });
 
-    await Notifications.dismissAllNotificationsAsync();
+    // await Notifications.dismissAllNotificationsAsync();
     setupNotificationHandlers();
   } catch (error) {}
 
