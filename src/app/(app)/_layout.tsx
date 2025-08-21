@@ -40,7 +40,7 @@ export default function TabLayout() {
   }, []);
 
   useEffect(() => {
-    // setIsFirstTime(true);
+    setIsFirstTime(false); // GEÇICI: Onboarding'i geç
     const initApp = async () => {
       consolelog('initApp', new Date().toISOString());
       setSelectedTheme('dark');

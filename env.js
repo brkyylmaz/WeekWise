@@ -35,13 +35,13 @@ require('dotenv').config({
 
 // TODO: Replace these values with your own
 //NANBİS APP CONFİG
-const BUNDLE_ID = 'com.starter'; // ios bundle id
-const PACKAGE = 'com.starter'; // android package name
-const NAME = 'Starter'; // app name
-const EXPO_ACCOUNT_OWNER = 'eclk16'; // expo account owner
-const EAS_PROJECT_ID = '552e30fb-0973-49a3-a72b-82fb5a09c6b5'; // eas project id
-const SCHEME = 'starter'; // app scheme
-const SLUG = 'starter'; // app slug
+const BUNDLE_ID = 'com.nanbis.weekwise'; // ios bundle id
+const PACKAGE = 'com.nanbis.weekwise'; // android package name
+const NAME = 'WeekWise'; // app name
+const EXPO_ACCOUNT_OWNER = 'nanbis'; // expo account owner
+const EAS_PROJECT_ID = 'd2f863ac-3d67-4d73-ba6f-c9fa56e25851'; // eas project id
+const SCHEME = 'weekwise'; // app scheme
+const SLUG = 'weekwise'; // app slug
 const ICON = './assets/icon.png'; // app icon
 const ICONBG = '#393821'; // app icon background color
 

@@ -31,6 +31,8 @@
         <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="starter"/>
         <data android:scheme="exp+starter"/>
+        <data android:scheme="weekwise"/>
+        <data android:scheme="exp+weekwise"/>
       </intent-filter>
     </activity>
   </application>
